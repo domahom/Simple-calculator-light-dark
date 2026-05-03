@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .content {
+            background-color:#6974DC ;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .calculator {
+            display: flex;
+            flex-direction: column;
+            width: 280px;
+            background-color: #1E1E2E;
+            padding: 20px;
+            border-radius: 12px;
+            gap: 15px;
+
+        }
+        .output {
+            width: 100%;
+            background-color:#2A2A3E ;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: end;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-direction: column;
+            
+        }
+        .lines {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            cursor: pointer;
+            width: 50px;
+            height: 60px;
+            border-radius: 10px;
+            border: none;
+            background-color: #3A3A52;    
+            color: white; 
+            transition: background-color 0.3s ease;   
+        }
+        #reset {
+            background-color: #E74C3C
+        }
+        .operators {
+            background-color:#F39C12 ;
+        }
+        
+        #equals {
+            width: 180px;
+            margin-left:10px ;
+            background-color:#27AE60 ;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            background-color:#414170 ;
+        }
+        .operators:hover {
+            background-color: #f36d0e;
+        }
+        #reset:hover {
+            background-color: #ff1900;
+        }
+        #equals:hover {
+            background-color: #19cd64;
+        }
+        .dark_content {
+            background-color:rgb(16, 183, 212) ;
+        }
+        .dark_button {
+            background-color: rgba(229, 220, 220, 0.431);
+            color: black;
+        }
+        .dark {
+            width: 50px;
+            height: 50px;
+            font-size: 10px;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="content" id="content">
+        <div class="calculator">
+            <button class="dark" > switch to light</button>
+            <div class="output" id="output1">0</div>
+            <div class="btn">
+                <div class="lines"> 
+                    <button id="reset" onclick="rest_all()">C</button>
+                    <button><i class="fa-solid fa-delete-left"></i></button>
+                    <button class="operators" id="percent" onclick="clik_perct()"><i class="fa-solid fa-percent"></i></button>
+                    <button class="operators" id="quotient" onclick="clik_quotient()"><i class="fa-solid fa-divide"></i></button></div>
+                <div class="lines">
+                    <button class="numbres" id="7" onclick="clicked7()" >7</button>
+                    <button class="numbres" id="8" onclick="clicked8()">8</button>
+                    <button class="numbres" id="9" onclick="clicked9()">9</button>
+                    <button class="operators" id="produit" onclick="clik_produit()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="lines">
+                    <button class="numbres" id="4" onclick="clicked4()">4</button>
+                    <button class="numbres" id="5" onclick="clicked5()">5</button>
+                    <button class="numbres" id="6" onclick="clicked6()">6</button>
+                    <button class="operators" id="soust" onclick="clik_minus()"><i class="fa-solid fa-minus"></i></button>
+                </div>
+                <div class="lines">
+                    <button class="numbres" id="1" onclick="clicked1()">1</button>
+                    <button class="numbres" id="2" onclick="clicked2()">2</button>
+                    <button class="numbres" id="3" onclick="clicked3()">3</button>
+                    <button class="operators" id="somme" onclick="clik_sum()"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="lines" id="last-line">
+                    <button class="numbres" id="0" onclick="clicked0()">0</button>
+                    <button id="equals" onclick="equals_()"><i class="fa-solid fa-equals" ></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+            const button1= document.getElementById("1");
+            const button2= document.getElementById("2");
+            const button3= document.getElementById("3");
+            const button4= document.getElementById("4");
+            const button5= document.getElementById("5");
+            const button6= document.getElementById("6");
+            const button7= document.getElementById("7");
+            const button8= document.getElementById("8");
+            const button9= document.getElementById("9");
+            const button0= document.getElementById("0");
+            const numbers = document.getElementsByClassName("numbres");
+            const divvv = document.querySelector(".content");
+            const button_dark = document.querySelector(".dark");
+            function switche()
+            {
+                button_dark.classList.toggle("dark_button");
+                button_dark.textContent= "switch to light";
+                for (let i = 0; i < numbers.length; i++) {
+                    numbers[i].classList.toggle("dark_button");
+                }
+                divvv.classList.toggle("dark_content");
+                if (button_dark.textContent=== "switch to light")
+            {
+                button_dark.textContent = "switch to dark";
+            }
+            else 
+            {
+                button_dark.textContent = "switch to light";
+
+            }
+
+            }
+            button_dark.addEventListener('click', switche);
+            let value = "";
+            let firstNumber = "";
+            let secondNumber = "";
+            let waitsecond = false;
+            const output = document.getElementById("output1");
+            const reset = document.getElementById("reset");
+            const equal = document.getElementById("equals");
+            const sum = document.getElementById("somme");
+            const quotient = document.getElementById("quotient");
+            const produit = document.getElementById("produit");
+            const minu = document.getElementById("soust");
+            const pourc = document.getElementById("percent");
+
+            function clicked1() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "1";
+                    value = value + "1";
+                }
+                else {
+                    value =value + "1";
+                    output.textContent =  output.textContent + "1";
+                }
+            }
+            function clicked2() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "2";
+                    value = value + "2";
+                }
+                else {
+                    value =value + "2";
+                    output.textContent =  output.textContent + "2";
+                }   
+            }
+            function clicked3() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "3";
+                    value = value + "3";
+                }
+                else {
+                    value =value + "3";
+                    output.textContent =  output.textContent + "3";
+                }   
+            }
+            function clicked4(){
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "4";
+                    value = value + "4";
+                }
+                else {
+                    value =value + "4";
+                    output.textContent =  output.textContent + "4";
+                }            
+            }
+            function clicked5() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "5";
+                    value = value + "5";
+                }
+                else {
+                    value =value + "5";
+                    output.textContent =  output.textContent + "5";
+                }          
+            }
+            function clicked6() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "6";
+                    value = value + "6";
+                }
+                else {
+                    value =value + "6";
+                    output.textContent =  output.textContent + "6";
+                }           
+            }
+            function clicked7() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "7";
+                    value = value + "7";
+                }
+                else {
+                    value =value + "7";
+                    output.textContent =  output.textContent + "7";
+                }        
+            }
+            function clicked8() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "8";
+                    value = value + "8";
+                }
+                else {
+                    value =value + "8";
+                    output.textContent =  output.textContent + "8";
+                }         
+            }
+            function clicked9() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "9";
+                    value = value + "9";
+                }
+                else {
+                    value =value + "9";
+                    output.textContent =  output.textContent + "9";
+                }           
+            }
+            function clicked0() {
+                if (output.textContent=== "0")
+                {
+                    output.textContent = "0";
+                }
+                else {
+                    value =value + "0";
+                    output.textContent =  output.textContent + "0";
+                }           
+            }
+            function rest_all()
+            {
+                output.textContent = "0";
+                value = "";
+                firstNumber = "";
+                secondNumber = "";
+                opertion = "";
+                waitsecond = false;
+                result = true;
+            }
+            let result = true;
+            let opertion = "";
+            function clik_sum()
+            {
+                if (output.textContent==="0")
+                {
+                result= false;
+                opertion = "+";
+                }
+                else 
+                {
+                    opertion = "+";
+                    firstNumber = output.textContent;
+                    output.textContent = "0";
+                    value = "";
+                    waitsecond = true;
+                }
+            }
+            function clik_produit()
+            {
+                if (output.textContent==="0")
+                {
+                result= false;
+                opertion = "*";
+                }
+                else 
+                {
+                    opertion = "*";
+                    firstNumber = output.textContent;
+                    output.textContent = "0";
+                    value = "";
+                    waitsecond = true;
+                }
+            }
+            function clik_quotient()
+            {
+                if (output.textContent==="0")
+                {
+                result= false;
+                opertion = "/";
+                }
+                else 
+                {
+                    opertion = "/";
+                    firstNumber = output.textContent;
+                    output.textContent = "0";
+                    value = "";
+                    waitsecond = true;
+                }
+            }
+            function clik_minus()
+            {
+                if (output.textContent==="0")
+                {
+                result= false;
+                opertion = "-";
+                }
+                else 
+                {
+                    opertion = "-";
+                    firstNumber = output.textContent;
+                    output.textContent = "0";
+                    value = "";
+                    waitsecond = true;
+                }
+            }
+            function clik_perct()
+            {
+                if (output.textContent==="0")
+                {
+                result= false;
+                opertion = "%";
+                }
+                else 
+                {
+                    opertion = "%";
+                    firstNumber = output.textContent;
+                    output.textContent = "0";
+                    value = "";
+                    waitsecond = true;
+                }
+            }
+            function equals_()
+            {
+                if (result === false)
+                {
+                    output.textContent = "Error";
+                }
+                else if (waitsecond === true)
+                {
+                    secondNumber = output.textContent;
+                    let num1 = Number(firstNumber);
+                    let num2 = Number(secondNumber);
+                    let res = 0;
+                    if (opertion === "+")
+                    {
+                        res = num1 + num2;
+                    }
+                    else if (opertion === "-")
+                    {
+                        res = num1 - num2;
+                    }
+                    else if (opertion === "*")
+                    {
+                        res = num1 * num2;
+                    }
+                    else if (opertion === "/")
+                    {
+                        if (num2 === 0)
+                        {
+                            output.textContent = "Error";
+                            return;
+                        }
+                        res = num1 / num2;
+                    }
+                    else if (opertion === "%")
+                    {
+                        res = num1 % num2;
+                    }
+                    output.textContent = res;
+                    value = String(res);
+                    firstNumber = "";
+                    secondNumber = "";
+                    opertion = "";
+                    waitsecond = false;
+                }
+            }
+
+                    
+                    
+
+    </script>
+    
+</body>
+</html>
